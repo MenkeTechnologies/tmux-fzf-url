@@ -61,12 +61,6 @@ Pick one. Pick many. They open instantly.
 set -g @fzf-url-bind 'x'
 ```
 
-**Extend the capture regex -- grab whatever data you need:**
-```tmux
-# example: snag .txt files from the stream
-set -g @fzf-url-extra-filter 'grep -oE "\b[a-zA-Z]+\.txt\b"'
-```
-
 **Capture scrollback history -- see beyond the screen:**
 ```tmux
 set -g @fzf-url-history-limit '2000'
