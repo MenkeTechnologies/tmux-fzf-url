@@ -27,6 +27,8 @@ Before you flatline, make sure your deck is loaded:
 |:--|:--|:--|
 | [`fzf`](https://github.com/junegunn/fzf) | any | `REQUIRED` |
 | [`bash`](https://www.gnu.org/software/bash/) | `>= 4.0` | `REQUIRED` |
+| `perl` | any | `REQUIRED` |
+| `fzf-tmux` (ships with `fzf`) | any | `REQUIRED` |
 
 > **Warning:** macOS ships with `bash` `3.2` -- a relic from the old world. Upgrade or get flatlined.
 
@@ -54,6 +56,8 @@ Hit `prefix + u` and the URL extractor jacks in. Every link in your pane -- `htt
 
 Pick one. Pick many. They open instantly.
 
+Selections are opened with `$ZPWR_OPEN_CMD`, falling back to `open`; set `ZPWR_OPEN_CMD` (e.g. `xdg-open`) on Linux. stderr is logged to `$ZPWR_LOGFILE`, defaulting to `${TMPDIR:-/tmp}/tmux-<uid>-fzf-url.log`.
+
 #### `>> CONFIG OVERRIDES`
 
 **Rebind the trigger key:**
@@ -65,6 +69,8 @@ set -g @fzf-url-bind 'x'
 ```tmux
 set -g @fzf-url-history-limit '2000'
 ```
+
+The default is `screen` (visible pane only).
 
 **Custom fzf options -- shape the interface:**
 ```tmux
